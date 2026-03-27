@@ -572,7 +572,7 @@
             
             track.innerHTML = carouselData.map((item, index) => `
                 <div class="carousel-item" onclick="window.open('${item.link}', '_blank')" style="cursor: pointer;">
-                    <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='https://placehold.co/1200x600/1e293b/ffffff?text=${item.title}'">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/1e293b/ffffff?text=No+Image'">
                     <div class="carousel-mask"></div>
                     <div class="carousel-content">
                         <span class="inline-block px-3 py-1 rounded-full bg-blue-600/80 backdrop-blur-sm text-white text-sm font-medium mb-4">${item.type}</span>
@@ -725,7 +725,7 @@
             return `
                 <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover cursor-pointer group" onclick="window.open('${show.link}', '_blank')">
                     <div class="relative overflow-hidden">
-                        <img src="${show.image}" alt="${show.title}" class="w-full h-40 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/e2e8f0/64748b?text=${show.title}'">
+                        <img src="${show.image}" alt="${show.title}" referrerpolicy="no-referrer" class="w-full h-40 object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e2e8f0/64748b?text=No+Image'">
                         <div class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">${show.type}</div>
                     </div>
                     <div class="p-4">
