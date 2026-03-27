@@ -708,7 +708,10 @@
             container.innerHTML = sorted.map((show, index) => `
                 <div class="flex items-center p-4 hover:bg-gray-50 cursor-pointer transition" onclick="window.open('${show.link}', '_blank')">
                     <div class="w-10 text-center font-bold text-xl ${index < 3 ? 'text-red-500' : 'text-gray-400'}">${index + 1}</div>
-                    <img src="${show.image}" class="w-24 h-14 object-cover rounded mx-4 shadow" onerror="this.src='https://placehold.co/96x56/e2e8f0/64748b?text=IMG'">
+                    <div class="relative w-24 h-14 rounded mx-4 shadow overflow-hidden flex-shrink-0" style="background:linear-gradient(135deg,${TYPE_COLORS[show.type]||'#64748b'}33,${TYPE_COLORS[show.type]||'#64748b'}66)">
+                        <div class="absolute inset-0 flex items-center justify-center text-xs font-bold" style="color:${TYPE_COLORS[show.type]||'#64748b'}">${show.title.slice(0,2)}</div>
+                        <img src="${show.image}" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
                     <div class="flex-grow">
                         <h4 class="font-bold text-gray-800">${show.title}</h4>
                         <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">${show.type}</span>
@@ -721,11 +724,24 @@
             `).join('');
         }
 
+        const TYPE_COLORS = {
+            '真人秀': '#3b82f6', '音乐': '#8b5cf6', '搞笑': '#f59e0b',
+            '情感': '#ef4444',   '文化': '#10b981', '美食': '#f97316',
+            '竞技': '#06b6d4',   '访谈': '#6366f1', '亲子': '#ec4899'
+        };
+
         function createCard(show) {
+            const color = TYPE_COLORS[show.type] || '#64748b';
             return `
                 <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover cursor-pointer group" onclick="window.open('${show.link}', '_blank')">
-                    <div class="relative overflow-hidden">
-                        <img src="${show.image}" alt="${show.title}" referrerpolicy="no-referrer" class="w-full h-40 object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e2e8f0/64748b?text=No+Image'">
+                    <div class="relative overflow-hidden h-40" style="background:linear-gradient(135deg,${color}22,${color}55)">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 select-none" style="color:${color}">
+                            <div style="font-size:30px;font-weight:900;letter-spacing:-1px">${show.title.slice(0,2)}</div>
+                            <div style="font-size:11px;opacity:0.7;padding:0 12px;text-align:center">${show.title}</div>
+                        </div>
+                        <img src="${show.image}" alt="${show.title}" referrerpolicy="no-referrer"
+                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.style.display='none'">
                         <div class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">${show.type}</div>
                     </div>
                     <div class="p-4">
